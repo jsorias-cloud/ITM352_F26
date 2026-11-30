@@ -1,10 +1,9 @@
 import os
-from pathlib import Path
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv(Path(__file__).with_name(".env"))
+load_dotenv()
 
 MODEL = "openrouter/free"
 
@@ -63,10 +62,10 @@ def main() -> None:
     for question in TEST_QUESTIONS:
         response = client.chat.completions.create(
             model=MODEL,
-            messages = [
-    {"role": "system", "content": "You are a friendly assistant for Aloha Bikes, a bike rental shop in Waikiki. Answer in 2 sentences or less."},
-    {"role": "user", "content": "What should I bring on a bike ride to Diamond Head?"}
-]
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": question},
+            ],
         )
         print(f"Q: {question}")
         print(f"A: {response.choices[0].message.content}\n")
