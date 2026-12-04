@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Your result | K-pop MBTI Quiz{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">YOUR PERSONALITY TYPE</p>
+    <h1>{{ result_type }}</h1>
+    <p>{{ type_description }}</p>
+
+    <h2>Your four preferences</h2>
+    <ul class="result-list">
+        {% for letter, description in result_descriptions %}
+            <li><strong>{{ letter }}</strong> — {{ description }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Your K-pop idol match</h2>
+    <p class="match-name">{{ match[0] }}</p>
+    <p>
+        {% if exact_match %}
+            Your MBTI type matches {{ match[0] }} ({{ match[1] }}).
+        {% else %}
+            The closest listed match is {{ match[0] }} ({{ match[1] }}).
+        {% endif %}
+    </p>
+    <div class="result-actions">
+        <a class="button" href="{{ url_for('game') }}">Play K-pop Runner</a>
+        <a class="button button-secondary" href="{{ url_for('start_quiz') }}">Take the quiz again</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{
+    "mei": "scrypt:32768:8:1$IwaLs5hoRWdEoc6R$af7a3b71db610aa92fb4bb575b2e3f4a11f5d313e26676c160226d7ccabf025621c124b7dc9253b256ce0e1bfefa29038190ebaadd9df1655218a1588a3f22ce",
+    "goat": {
+        "password": "goat"
+    }
+}

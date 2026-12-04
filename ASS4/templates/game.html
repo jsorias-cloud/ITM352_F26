@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}K-pop Runner{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">BONUS GAME</p>
+    <h1>K-pop Runner</h1>
+    <p>Press <strong>Space</strong> or tap the game to jump over the blocks. Press <strong>R</strong> or use the button to restart after a collision.</p>
+    <div class="game-canvas-wrap">
+        <canvas id="runner-game" width="800" height="300" aria-label="K-pop Runner game"></canvas>
+    </div>
+    <p id="game-status" class="game-status" aria-live="polite">Ready! Press Space to jump.</p>
+    <button id="restart-game" type="button">Restart game</button>
+    <script>
+        window.KPOP_RUNNER_PLAYER_IMAGE = {{ player_image_url | tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='game.js') }}" defer></script>
+{% endblock %}

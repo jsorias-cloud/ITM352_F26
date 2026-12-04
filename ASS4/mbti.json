@@ -1,0 +1,56 @@
+{
+  "scale": [
+    {"value": 1, "text": "Strongly disagree"},
+    {"value": 2, "text": "Disagree"},
+    {"value": 3, "text": "Neutral"},
+    {"value": 4, "text": "Agree"},
+    {"value": 5, "text": "Strongly agree"}
+  ],
+  "questions": [
+    {"dimension": "EI", "agree_letter": "E", "question": "I feel energized after spending time with a group of people."},
+    {"dimension": "EI", "agree_letter": "I", "question": "I feel more comfortable spending time alone than in large groups."},
+    {"dimension": "SN", "agree_letter": "S", "question": "I learn best from practical examples and step-by-step instructions."},
+    {"dimension": "SN", "agree_letter": "N", "question": "I naturally look for patterns and what they could mean for the future."},
+    {"dimension": "TF", "agree_letter": "T", "question": "I value direct, objective feedback, even when it may be uncomfortable."},
+    {"dimension": "TF", "agree_letter": "F", "question": "It is important that my decisions align with my personal values."},
+    {"dimension": "JP", "agree_letter": "J", "question": "I like to finish tasks ahead of the deadline."},
+    {"dimension": "JP", "agree_letter": "P", "question": "I would rather adapt as things happen than follow a fixed plan."}
+  ],
+  "idols": {
+    "RM": "ENTP",
+    "Jin": "INTP",
+    "Suga": "ISTP",
+    "J-hope": "ESFJ",
+    "Jimin": "ESTP",
+    "V": "ENTP",
+    "Jungkook": "ISFP"
+  },
+  "letters": {
+    "E": "Extraverted - energized by people and social interaction.",
+    "I": "Introverted - energized by quiet time and inner reflection.",
+    "S": "Sensing - focuses on practical details and present realities.",
+    "N": "Intuitive - focuses on patterns, possibilities, and future ideas.",
+    "T": "Thinking - makes decisions using logic and objective analysis.",
+    "F": "Feeling - makes decisions using personal values and relationships.",
+    "J": "Judging - prefers structure, plans, and clear decisions.",
+    "P": "Perceiving - prefers flexibility, spontaneity, and open options."
+  },
+  "mbti_types": {
+    "ISTJ": "Practical and dependable, ISTJs value responsibility, tradition, and careful planning.",
+    "ISFJ": "Supportive and thoughtful, ISFJs are loyal helpers who notice and meet others' needs.",
+    "INFJ": "Insightful and principled, INFJs work toward meaningful goals and understand people deeply.",
+    "INTJ": "Strategic and independent, INTJs use clear planning and insight to solve complex problems.",
+    "ISTP": "Observant and adaptable, ISTPs solve problems calmly through hands-on experience.",
+    "ISFP": "Gentle and artistic, ISFPs live in the moment and express themselves through action or creativity.",
+    "INFP": "Idealistic and empathetic, INFPs seek authenticity and pursue values that matter to them.",
+    "INTP": "Curious and analytical, INTPs enjoy exploring ideas and understanding how systems work.",
+    "ESTP": "Bold and energetic, ESTPs thrive on action, spontaneity, and practical challenges.",
+    "ESFP": "Outgoing and playful, ESFPs enjoy shared experiences and bringing enthusiasm to the moment.",
+    "ENFP": "Creative and enthusiastic, ENFPs connect ideas and inspire possibilities in people and projects.",
+    "ENTP": "Inventive and questioning, ENTPs enjoy debate, experimentation, and original ideas.",
+    "ESTJ": "Organized and direct, ESTJs create order, set standards, and work toward concrete results.",
+    "ESFJ": "Warm and cooperative, ESFJs build strong communities and support the people around them.",
+    "ENFJ": "Charismatic and caring, ENFJs encourage growth and help groups work toward shared goals.",
+    "ENTJ": "Confident and decisive, ENTJs organize resources and lead effective action toward long-term goals."
+  }
+}
