@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}BANGTAN Match MBTI Quiz{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('home') }}">BANGTAN Match MBTI Quiz</a>
+        <nav>
+            {% if session.get("username") %}
+                <span>Hi, {{ session["username"] }}!</span>
+                <form action="{{ url_for('auth.logout') }}" method="post">
+                    <button class="link-button" type="submit">Log out</button>
+                </form>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Log in</a>
+                <a href="{{ url_for('auth.register') }}">Register</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="card">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

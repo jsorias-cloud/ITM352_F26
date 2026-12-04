@@ -1,8 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap");
+
 :root {
     color-scheme: light;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: #30243b;
-    background: #fff7fb;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    color: #2b2140;
+    background: #f8f5ff;
 }
 
 * {
@@ -15,7 +17,7 @@ body {
 }
 
 a {
-    color: #a52c71;
+    color: #7b2cbf;
 }
 
 .site-header {
@@ -25,11 +27,11 @@ a {
     gap: 1rem;
     padding: 1rem max(1.25rem, calc((100% - 900px) / 2));
     background: #fff;
-    border-bottom: 1px solid #f1dce8;
+    border-bottom: 1px solid #e6dcf5;
 }
 
 .brand {
-    color: #7f245e;
+    color: #5a189a;
     font-size: 1.15rem;
     font-weight: 700;
     text-decoration: none;
@@ -47,7 +49,7 @@ nav form {
 
 .link-button {
     padding: 0;
-    color: #a52c71;
+    color: #7b2cbf;
     background: none;
 }
 
@@ -56,13 +58,13 @@ nav form {
     margin: 4rem auto;
     padding: clamp(1.5rem, 5vw, 3rem);
     background: #fff;
-    border: 1px solid #f1dce8;
+    border: 1px solid #e6dcf5;
     border-radius: 1rem;
-    box-shadow: 0 12px 35px #6c174414;
+    box-shadow: 0 12px 35px #3c096c14;
 }
 
 .eyebrow {
-    color: #a52c71;
+    color: #7b2cbf;
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -82,7 +84,7 @@ input[type="text"],
 input[type="password"] {
     width: 100%;
     padding: 0.75rem;
-    border: 1px solid #d6c5d0;
+    border: 1px solid #cfc4e0;
     border-radius: 0.5rem;
     font: inherit;
 }
@@ -92,7 +94,7 @@ input[type="password"] {
     align-items: center;
     gap: 0.65rem;
     padding: 0.75rem;
-    background: #fff7fb;
+    background: #f8f5ff;
     border-radius: 0.5rem;
 }
 
@@ -103,7 +105,7 @@ button,
     padding: 0.75rem 1rem;
     border: 0;
     border-radius: 0.5rem;
-    background: #a52c71;
+    background: #7b2cbf;
     color: #fff;
     font: inherit;
     font-weight: 600;
@@ -127,7 +129,7 @@ button,
 }
 
 .match-name {
-    color: #a52c71;
+    color: #7b2cbf;
     font-size: 1.4rem;
     font-weight: 700;
 }
@@ -140,14 +142,14 @@ button,
 }
 
 .button-secondary {
-    color: #7f245e;
-    background: #f7e8f0;
+    color: #5a189a;
+    background: #efe6fb;
 }
 
 .game-canvas-wrap {
     width: 100%;
     overflow: hidden;
-    border: 1px solid #f1dce8;
+    border: 1px solid #e6dcf5;
     border-radius: 0.5rem;
 }
 
@@ -160,6 +162,13 @@ button,
 
 .game-status {
     min-height: 1.5em;
+}
+
+h1,
+.brand,
+.match-name {
+    font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+    letter-spacing: 0.01em;
 }
 
 @media (max-width: 480px) {
