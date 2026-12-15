@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}K-pop Idol MBTI Quiz{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">PERSONALITY QUIZ</p>
+    <h1>Which K-pop idol matches your personality?</h1>
+    <p>Answer a few questions to discover your MBTI type and find an idol with a matching personality.</p>
+    {% if username %}
+        <p>Choose what you would like to do:</p>
+        <div class="result-actions">
+            <a class="button" href="{{ url_for('start_quiz') }}">Retake the MBTI test</a>
+            <a class="button" href="{{ url_for('choose_game_idol') }}">Play the game</a>
+        </div>
+    {% else %}
+        <p>Log in or register to save your quiz results.</p>
+        <a class="button" href="{{ url_for('auth.register') }}">Create an account</a>
+    {% endif %}
+{% endblock %}

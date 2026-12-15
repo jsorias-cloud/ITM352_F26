@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Your result | K-pop Idol MBTI Quiz{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">YOUR PERSONALITY TYPE</p>
+    <h1>{{ result_type }}</h1>
+    <p>{{ type_description }}</p>
+
+    <h2>Your four preferences</h2>
+    <ul class="result-list">
+        {% for letter, description in result_descriptions %}
+            <li><strong>{{ letter }}</strong> — {{ description }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Choose an idol</h2>
+    {% if scrape_errors %}
+        <div class="error" role="alert">
+            <p>Some member profiles could not be loaded:</p>
+            <ul>
+                {% for error in scrape_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+            <p>Refresh the page to try again. Matches may be incomplete.</p>
+        </div>
+    {% endif %}
+
+    {% if idol_options %}
+        <p>
+            {% if best_distance == 0 %}
+                Exact MBTI matches are marked in the list.
+            {% else %}
+                No exact match was found; the closest results are marked in the list.
+            {% endif %}
+        </p>
+        <form class="idol-picker" method="get" target="_blank" rel="noopener">
+            <label for="idol">Select an idol:</label>
+            <select id="idol" name="idol">
+                {% for idol in idol_options %}
+                    <option value="{{ idol.id }}"
+                        {% if selected_match.id == idol.id %}selected{% endif %}>
+                        {{ idol.group }} — {{ idol.name }} ({{ idol.types | join(", ") }})
+                        {% if idol.distance == 0 %}— exact match
+                        {% elif idol.distance == best_distance %}— closest match
+                        {% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Show selected idol</button>
+        </form>
+
+        <p class="match-name">{{ selected_match.name }}</p>
+        <p>
+            {{ selected_match.name }} from {{ selected_match.group }} has the reported
+            MBTI type {{ selected_match.types | join(", ") }} and differs from your
+            {{ result_type }} result by {{ selected_match.distance }} letters.
+            {% if selected_match.distance == 0 %}
+                This is an exact MBTI match.
+            {% elif selected_match.distance == best_distance %}
+                This is one of the closest matches available.
+            {% else %}
+                This is not one of the closest matches available.
+            {% endif %}
+        </p>
+        {% if selected_image_url %}
+            <img class="idol-image-preview"
+                src="{{ selected_image_url }}"
+                alt="Character image for {{ selected_match.name }}">
+        {% else %}
+            <p>
+                No image is available yet. Add
+                <code>Ass4pt2/Ass4/static/idol_photos/{{ selected_default_image_filename }}</code>.
+            </p>
+        {% endif %}
+    {% else %}
+        <p class="error" role="alert">
+            No idol MBTI profiles could be loaded. Please refresh the page to try again.
+        </p>
+    {% endif %}
+
+    <p class="profile-sources">
+        Member MBTI information scraped from
+        {% for group, source_url in sources.items() %}
+            <a href="{{ source_url }}" target="_blank" rel="noopener noreferrer">
+                KProfiles {{ group }}
+            </a>{% if not loop.last %}, {% endif %}
+        {% endfor %}.
+    </p>
+    <div class="result-actions">
+        <a class="button"
+            target="_blank"
+            rel="noopener"
+            href="{{ url_for('game', idol=selected_match.id) }}">Play K-pop Runner</a>
+        <a class="button button-secondary" href="{{ url_for('start_quiz') }}">Take the quiz again</a>
+    </div>
+{% endblock %}
