@@ -16,15 +16,6 @@
     {"dimension": "JP", "agree_letter": "J", "question": "I like to finish tasks ahead of the deadline."},
     {"dimension": "JP", "agree_letter": "P", "question": "I would rather adapt as things happen than follow a fixed plan."}
   ],
-  "idols": {
-    "RM": "ENTP",
-    "Jin": "INTP",
-    "Suga": "ISTP",
-    "J-hope": "ESFJ",
-    "Jimin": "ESTP",
-    "V": "ENTP",
-    "Jungkook": "ISFP"
-  },
   "letters": {
     "E": "Extraverted - energized by people and social interaction.",
     "I": "Introverted - energized by quiet time and inner reflection.",

@@ -30,7 +30,9 @@
     ];
     const obstacleSpacings = [300, 300, 300, 100, 300, 300];
     const playerImage = new Image();
-    playerImage.src = window.KPOP_RUNNER_PLAYER_IMAGE;
+    if (window.KPOP_RUNNER_PLAYER_IMAGE) {
+        playerImage.src = window.KPOP_RUNNER_PLAYER_IMAGE;
+    }
 
     let playerY;
     let velocityY;

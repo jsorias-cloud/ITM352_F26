@@ -1,18 +1,11 @@
+import csv
 import json
 import os
 import random
+import re
 from pathlib import Path
 
-from flask import (
-    Flask,
-    abort,
-    redirect,
-    render_template,
-    request,
-    send_from_directory,
-    session,
-    url_for,
-)
+from flask import Flask, abort, redirect, render_template, request, session, url_for
 
 if __package__:
     from .auth import auth, login_required
@@ -26,6 +19,7 @@ app.register_blueprint(auth)
 DATA_DIR = Path(__file__).resolve().parent
 USER_MBTI_FILE = DATA_DIR / "user_mbti.json"
 MBTI_FILE = DATA_DIR / "mbti.json"
+IDOL_CSV_FILE = DATA_DIR / "idol_mbti.csv"
 
 DIMENSIONS = {
     "EI": ("E", "I"),
@@ -33,6 +27,8 @@ DIMENSIONS = {
     "TF": ("T", "F"),
     "JP": ("J", "P"),
 }
+MBTI_PATTERN = re.compile(r"\b([EI][SN][TF][JP])(?:-[AT])?\b", re.IGNORECASE)
+
 
 def opposite_letter(letter):
     return next(
@@ -48,6 +44,53 @@ with MBTI_FILE.open(encoding="utf-8") as file:
 
 QUESTIONS = MBTI_CONFIG["questions"]
 SCALE = MBTI_CONFIG["scale"]
+
+
+def parse_mbti_types(value):
+    current_types = value.split("(", 1)[0].split("->", 1)[0]
+    return tuple(
+        dict.fromkeys(
+            match.group(1).upper()
+            for match in MBTI_PATTERN.finditer(current_types)
+        )
+    )
+
+
+def load_idols():
+    with IDOL_CSV_FILE.open(encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
+        required_fields = ("group", "name", "mbti")
+        if not reader.fieldnames or not set(required_fields).issubset(
+            reader.fieldnames
+        ):
+            raise ValueError(
+                f"{IDOL_CSV_FILE} must contain group, name, and mbti columns."
+            )
+
+        idols = []
+        for line_number, row in enumerate(reader, start=2):
+            idol = {
+                field: (row.get(field) or "").strip() for field in required_fields
+            }
+            if not all(idol.values()):
+                raise ValueError(
+                    f"Missing idol data in {IDOL_CSV_FILE}, line {line_number}."
+                )
+
+            idol["types"] = parse_mbti_types(idol["mbti"])
+            if not idol["types"]:
+                raise ValueError(
+                    f"No valid MBTI type in {IDOL_CSV_FILE}, line {line_number}."
+                )
+            idol["id"] = f"{idol['group']}::{idol['name']}"
+            idols.append(idol)
+
+    if not idols:
+        raise ValueError(f"No idol records found in {IDOL_CSV_FILE}.")
+    return idols
+
+
+IDOLS = load_idols()
 
 
 def empty_user_mbti():
@@ -83,26 +126,26 @@ def get_winning_letters(user_mbti):
     }
 
 
-def find_idol_match(result_type, idols):
-    exact_match = next(
-        (
-            (name, idol_type)
-            for name, idol_type in idols.items()
-            if idol_type == result_type
-        ),
-        None,
-    )
-    if exact_match is not None:
-        return exact_match, True
+def find_idol_matches(result_type):
+    return [idol for idol in IDOLS if result_type in idol["types"]]
 
-    closest_match = min(
-        idols.items(),
-        key=lambda idol: sum(
-            user_letter != idol_letter
-            for user_letter, idol_letter in zip(result_type, idol[1])
+
+def find_closest_idol(result_type):
+    return min(
+        IDOLS,
+        key=lambda idol: min(
+            sum(
+                user_letter != idol_letter
+                for user_letter, idol_letter in zip(result_type, idol_type)
+            )
+            for idol_type in idol["types"]
         ),
     )
-    return closest_match, False
+
+
+def get_result_type(username):
+    winning_letters = get_winning_letters(load_user_mbti(username))
+    return "".join(winning_letters.values())
 
 
 @app.route("/")
@@ -110,10 +153,20 @@ def home():
     return render_template("index.html", username=session.get("username"))
 
 
+@app.route("/game")
+def game():
+    player_image_url = url_for("static", filename="my_photo.png")
+    return render_template(
+        "game.html",
+        player_image_url=player_image_url,
+    )
+
+
 @app.route("/start")
 @login_required
 def start_quiz():
     save_user_mbti(session["username"], empty_user_mbti())
+    session.pop("selected_idol_id", None)
     question_order = list(range(len(QUESTIONS)))
     random.shuffle(question_order)
     session["question_order"] = question_order
@@ -186,10 +239,17 @@ def results():
     if not session.get("quiz_finished"):
         return redirect(url_for("home"))
 
-    user_mbti = load_user_mbti(session["username"])
-    winning_letters = get_winning_letters(user_mbti)
-    result_type = "".join(winning_letters.values())
-    match, exact_match = find_idol_match(result_type, MBTI_CONFIG["idols"])
+    result_type = get_result_type(session["username"])
+    matching_idols = find_idol_matches(result_type)
+    selected_idol = next(
+        (
+            idol
+            for idol in matching_idols
+            if idol["id"] == session.get("selected_idol_id")
+        ),
+        None,
+    )
+    closest_idol = None if matching_idols else find_closest_idol(result_type)
     type_description = MBTI_CONFIG["mbti_types"][result_type]
     result_descriptions = [
         (letter, MBTI_CONFIG["letters"][letter])
@@ -201,25 +261,26 @@ def results():
         result_type=result_type,
         type_description=type_description,
         result_descriptions=result_descriptions,
-        match=match,
-        exact_match=exact_match,
+        matching_idols=matching_idols,
+        selected_idol=selected_idol,
+        closest_idol=closest_idol,
     )
 
 
-@app.route("/game")
+@app.route("/choose-idol", methods=["POST"])
 @login_required
-def game():
+def choose_idol():
     if not session.get("quiz_finished"):
         return redirect(url_for("home"))
-    return render_template("game.html", player_image_url=url_for("game_player_photo"))
 
+    result_type = get_result_type(session["username"])
+    matching_idols = find_idol_matches(result_type)
+    selected_id = request.form.get("idol_id")
+    if not any(idol["id"] == selected_id for idol in matching_idols):
+        abort(400, description="Choose one of the idols with your MBTI type.")
 
-@app.route("/game/player-photo")
-@login_required
-def game_player_photo():
-    if not session.get("quiz_finished"):
-        return redirect(url_for("home"))
-    return send_from_directory(DATA_DIR, "my_photo.png")
+    session["selected_idol_id"] = selected_id
+    return redirect(url_for("results"))
 
 
 if __name__ == "__main__":

@@ -15,14 +15,28 @@
     </ul>
 
     <h2>Your K-pop idol match</h2>
-    <p class="match-name">{{ match[0] }}</p>
-    <p>
-        {% if exact_match %}
-            Your MBTI type matches {{ match[0] }} ({{ match[1] }}).
-        {% else %}
-            The closest listed match is {{ match[0] }} ({{ match[1] }}).
+    {% if matching_idols %}
+        <p>These idols share your MBTI type. Choose your idol match:</p>
+        <form action="{{ url_for('choose_idol') }}" method="post" class="form-stack">
+            <label for="idol_id">Idol</label>
+            <select id="idol_id" name="idol_id" required>
+                {% for idol in matching_idols %}
+                    <option value="{{ idol.id }}"
+                        {% if selected_idol and selected_idol.id == idol.id %}selected{% endif %}>
+                        {{ idol.name }} ({{ idol.group }}) - {{ idol.mbti }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Choose idol</button>
+        </form>
+        {% if selected_idol %}
+            <p class="match-name">Your chosen idol: {{ selected_idol.name }} ({{ selected_idol.group }})</p>
         {% endif %}
-    </p>
+    {% else %}
+        <p>No idol has your exact type. Your closest idol match is:</p>
+        <p class="match-name">{{ closest_idol.name }} ({{ closest_idol.group }})</p>
+        <p>{{ closest_idol.mbti }}</p>
+    {% endif %}
     <div class="result-actions">
         <a class="button" href="{{ url_for('game') }}">Play K-pop Runner</a>
         <a class="button button-secondary" href="{{ url_for('start_quiz') }}">Take the quiz again</a>

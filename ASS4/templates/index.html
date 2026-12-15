@@ -1,15 +1,18 @@
 {% extends "base.html" %}
 
-{% block title %}BANGTAN Match MBTI Quiz{% endblock %}
+{% block title %}K-pop Runner{% endblock %}
 
 {% block content %}
-    <p class="eyebrow">PERSONALITY QUIZ</p>
-    <h1>Which BTS member matches your personality?</h1>
-    <p>Answer a few questions to discover your MBTI type and find a member with a matching personality.</p>
-    {% if username %}
-        <a class="button" href="{{ url_for('start_quiz') }}">Start the quiz</a>
-    {% else %}
-        <p>Log in or register to save your quiz results.</p>
-        <a class="button" href="{{ url_for('auth.register') }}">Create an account</a>
-    {% endif %}
+    <p class="eyebrow">BONUS GAME</p>
+    <h1>K-pop Runner</h1>
+    <p>Press <strong>Space</strong> or tap the game to jump over the blocks. Press <strong>R</strong> or use the button to restart after a collision.</p>
+    <div class="game-canvas-wrap">
+        <canvas id="runner-game" width="800" height="300" aria-label="K-pop Runner game" data-player-image="{{ player_image_url }}"></canvas>
+    </div>
+    <p id="game-status" class="game-status" aria-live="polite">Ready! Press Space to jump.</p>
+    <button id="restart-game" type="button">Restart game</button>
+    <script>
+        window.KPOP_RUNNER_PLAYER_IMAGE = document.getElementById('runner-game').dataset.playerImage;
+    </script>
+    <script src="{{ url_for('static', filename='game.js') }}" defer></script>
 {% endblock %}
